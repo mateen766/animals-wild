@@ -1,0 +1,279 @@
+:root {
+    --bg: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.6);
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --accent-diet: #34d399;
+    /* Green */
+    --accent-games: #fbbf24;
+    /* Yellow/Orange */
+    --accent-meds: #fb7185;
+    /* Pink/Red */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Background Animated Blobs */
+.blob-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: float 15s infinite ease-in-out alternate;
+    border-radius: 50%;
+}
+
+.shape1 {
+    width: 450px;
+    height: 450px;
+    background: #818cf8;
+    top: 10%;
+    left: 5%;
+}
+
+.shape2 {
+    width: 550px;
+    height: 550px;
+    background: #c084fc;
+    bottom: -10%;
+    right: -5%;
+    animation-delay: -5s;
+}
+
+.shape3 {
+    width: 350px;
+    height: 350px;
+    background: #f472b6;
+    top: 40%;
+    left: 45%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(60px, -60px) scale(1.1);
+    }
+}
+
+/* Translate Container */
+.translate-container {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.translate-label {
+    font-weight: 700;
+    color: #f8fafc;
+    font-size: 1.1rem;
+}
+
+/* Override Google Translate Styles */
+.goog-te-gadget-simple {
+    background-color: var(--card-bg) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    font-family: 'Quicksand', sans-serif !important;
+}
+
+.goog-te-gadget-simple span {
+    color: #fff !important;
+    font-weight: 600 !important;
+}
+
+/* Header */
+.glass-header {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.glass-header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #60a5fa, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    text-shadow: 0px 4px 15px rgba(192, 132, 252, 0.3);
+}
+
+.glass-header p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* Grid Layout */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 35px;
+    padding: 50px 30px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* Glassmorphism Cards */
+.animal-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.animal-card:hover {
+    transform: translateY(-12px);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(192, 132, 252, 0.4);
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background: #000;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.animal-card:hover .card-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.card-body {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.animal-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* Info Boxes inside Card */
+.info-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 5px solid;
+    transition: transform 0.3s ease;
+}
+
+.info-box:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.info-box.diet {
+    border-left-color: var(--accent-diet);
+}
+
+.info-box.games {
+    border-left-color: var(--accent-games);
+}
+
+.info-box.medicine {
+    border-left-color: var(--accent-meds);
+}
+
+.info-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-text {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+/* Footer */
+.glass-footer {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .glass-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}

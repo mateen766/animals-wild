@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Animal World - Care & Behavior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Glowing Background Blobs -->
+    <div class="blob-bg">
+        <div class="blob shape1"></div>
+        <div class="blob shape2"></div>
+        <div class="blob shape3"></div>
+    </div>
+
+    <!-- 🌍 Language Translator 🌍 -->
+    <div class="translate-container">
+        <span class="translate-label">🌍 Change Language (Kisi Bhi Zaban Mein Dekhen):</span>
+        <div id="google_translate_element"></div>
+    </div>
+
+    <!-- Glassmorphism Header -->
+    <header class="glass-header">
+        <h1>✨ Magical Animal World ✨</h1>
+        <p>Discover the secrets of your favorite animals, what they eat, what they play, and how to treat them when
+            sick!</p>
+    </header>
+
+    <main class="card-grid" id="card-grid">
+        <!-- JS will populate the animal cards here -->
+    </main>
+
+    <footer class="glass-footer">
+        <p>Created specially for you with lots of beautiful colors and amazing animal knowledge! 🐾</p>
+    </footer>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'ur,hi,en,ar,bn,es,fr,de,it,ja,ko,ru,zh-CN', // Commonly used languages including Urdu & Hindi
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
